@@ -2,16 +2,23 @@
   "name": "NPS Portfolio - Nelson Pataule Sweder",
   "short_name": "NPS Portfolio",
   "description": "Portfolio officiel et Hub Central de Nelson Pataule Sweder (NPS) - Développeur Full-Stack & Expert IA.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#06b6d4",
   "icons": [
     {
-      "src": "https://api.iconify.design/lucide:code-2.svg?color=%2306b6d4",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml"
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
