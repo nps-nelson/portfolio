@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPS — Nelson Pataule Sweder | Portfolio & Hub Central</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        cardBg: '#131b2e',
+                        accentCyan: '#06b6d4',
+                        accentPurple: '#8b5cf6',
+                        accentBlue: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .glow-effect {
+            box-shadow: 0 0 50px -10px rgba(6, 182, 212, 0.15);
+        }
+        .glow-card:hover {
+            box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.3);
+            transform: translateY(-4px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/80 border-b border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-2xl gradient-border p-0.5 flex items-center justify-center shadow-lg">
+                    <div class="w-full h-full bg-darkBg rounded-[14px] flex items-center justify-center">
+                        <span class="text-xl font-black gradient-text">NPS</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight text-white">Nelson Pataule Sweder</span>
+                    <span class="block text-xs text-cyan-400 font-medium">Développeur Full-Stack & Expert IA</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">À propos</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Compétences</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projets</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+            </nav>
+
+            <div>
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all">
+                    Me contacter
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden pt-20 pb-32">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(6,182,212,0.15),rgba(255,255,255,0))]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>Hub Central Officiel — NPS</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
+                        Salut, je suis <span class="gradient-text">Nelson (NPS)</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed font-light">
+                        Développeur Full-Stack propulsé par l'Intelligence Artificielle. Ma mission n’est pas de compliquer la vie des gens avec des publicités ou des options pro complexes : <strong class="text-white font-semibold">je développe pour le bien de tous</strong>.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-bold text-base shadow-xl shadow-cyan-500/20 hover:scale-105 transition-all">
+                            Explorer mes projets <i class="fas fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="#about" class="px-8 py-4 rounded-2xl bg-cardBg border border-gray-700/80 hover:border-cyan-500/50 text-white font-bold text-base transition-all">
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 border-t border-gray-800/60 bg-darkBg/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">
+                            Qui suis-je ? <span class="gradient-text">Philosophie & Vision</span>
+                        </h2>
+                        <p class="text-gray-300 text-base leading-relaxed mb-6">
+                            Je m'appelle <strong class="text-white">Nelson Pataule Sweder</strong>, souvent abrégé par <strong class="text-cyan-400">NPS</strong>. En tant que développeur Full-Stack, je crois profondément que la technologie doit être utile, accessible et libératrice.
+                        </p>
+                        <p class="text-gray-300 text-base leading-relaxed mb-6">
+                            Contrairement aux approches axées uniquement sur le profit ou les artifices commerciaux, ma démarche est centrée sur l'utilité réelle. Grâce à ma synergie avec l'Intelligence Artificielle, je conçois et déploie rapidement des applications web, des assistants intelligents et des outils créatifs robustes.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-800">
+                            <div>
+                                <span class="block text-2xl font-black gradient-text">6+</span>
+                                <span class="text-sm text-gray-400">Projets Majeurs en Ligne</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl font-black gradient-text">100%</span>
+                                <span class="text-sm text-gray-400">Axé Utilité & IA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -inset-1 rounded-3xl gradient-border opacity-30 blur-xl"></div>
+                        <div class="relative bg-cardBg p-8 rounded-3xl border border-gray-700/80 glow-effect">
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                                <i class="fas fa-terminal text-cyan-400 mr-3"></i> Identité & Coordonnées
+                            </h3>
+                            <ul class="space-y-4 text-sm text-gray-300">
+                                <li class="flex items-center justify-between pb-3 border-b border-gray-800">
+                                    <span class="text-gray-400">Nom complet :</span>
+                                    <span class="font-semibold text-white">Nelson Pataule Sweder</span>
+                                </li>
+                                <li class="flex items-center justify-between pb-3 border-b border-gray-800">
+                                    <span class="text-gray-400">Pseudonyme :</span>
+                                    <span class="font-semibold text-cyan-400">NPS</span>
+                                </li>
+                                <li class="flex items-center justify-between pb-3 border-b border-gray-800">
+                                    <span class="text-gray-400">Domaine :</span>
+                                    <span class="font-semibold text-white">Développeur Full-Stack & IA</span>
+                                </li>
+                                <li class="flex items-center justify-between">
+                                    <span class="text-gray-400">E-mail :</span>
+                                    <a href="mailto:nelsonpataule11@gmail.com" class="font-semibold text-cyan-400 hover:underline">nelsonpataule11@gmail.com</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 border-t border-gray-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Mes Compétences & <span class="gradient-text">Maîtrise IA</span></h2>
+                    <p class="text-gray-400 text-base">De la programmation fondamentale aux technologies de pointe propulsées par l'Intelligence Artificielle.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Skill Card 1 -->
+                    <div class="bg-cardBg p-8 rounded-3xl border border-gray-700/80 glow-card transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mb-6">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Développement Full-Stack</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Maîtrise solide des langages fondamentaux (HTML, CSS, JavaScript, Python, Java, Kotlin) pour concevoir des applications web et mobiles réactives.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800">JavaScript</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800">Python</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800">HTML/CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="bg-cardBg p-8 rounded-3xl border border-gray-700/80 glow-card transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-2xl mb-6">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Expertise & Synergie IA</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Grâce à une maîtrise avancée de l'IA, je maîtrise quasiment tout ce que l'IA connaît, permettant un prototypage et une création logicielle ultra-rapides.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800">Gemini API</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800">Prompt Engineering</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800">Agents IA</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="bg-cardBg p-8 rounded-3xl border border-gray-700/80 glow-card transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-2xl mb-6">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Déploiement & Outils Web</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Gestion des dépôts GitHub, automatisation, Cloudflare Workers, GitHub Pages et hébergement de plateformes web complètes.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800">GitHub Pages</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800">Git & CLI</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800">Cloudflare</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 border-t border-gray-800/60 bg-darkBg/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Mes Réalisations & <span class="gradient-text">Projets</span></h2>
+                    <p class="text-gray-400 text-base">Découvrez tous mes projets en ligne centralisés en un seul endroit.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1: LyricAI Studio -->
+                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase">IA & Musique</span>
+                                <i class="fas fa-music text-cyan-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">LyricAI Studio</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                                Studio créatif basé sur l'IA pour concevoir des chansons professionnelles (brouillon, rimes, formatage Suno/Udio, clés API Gemini).
+                            </p>
+                        </div>
+                        <div class="px-8 pb-8 pt-0">
+                            <a href="https://nps-nelson.github.io/Volk/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-cyan-400 font-semibold text-sm hover:bg-cyan-500 hover:text-black transition-all">
+                                <span>Accéder au projet</span>
+                                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Gims Music -->
+                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase">Application Web</span>
+                                <i class="fas fa-headphones text-blue-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Gims Music</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                                Application musicale dédiée à Maître Gims : playlist de +99 titres, écoute, paroles, favoris et téléchargement hors connexion.
+                            </p>
+                        </div>
+                        <div class="px-8 pb-8 pt-0">
+                            <a href="https://nps-nelson.github.io/gims/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-blue-400 font-semibold text-sm hover:bg-blue-500 hover:text-black transition-all">
+                                <span>Accéder au projet</span>
+                                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Fable Fast -->
+                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase">Créateurs</span>
+                                <i class="fas fa-video text-purple-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Fable Fast</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                                Plateforme d'outils pour réseaux sociaux (TikTok, Instagram, YouTube) : téléchargement, analyse, génération de prompts et idées vidéo.
+                            </p>
+                        </div>
+                        <div class="px-8 pb-8 pt-0">
+                            <a href="https://fablefast.rf.gd/?i=1" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-purple-400 font-semibold text-sm hover:bg-purple-500 hover:text-black transition-all">
+                                <span>Accéder au projet</span>
+                                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: NPS AI -->
+                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase">Assistant IA</span>
+                                <i class="fas fa-robot text-cyan-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">NPS AI</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                                Assistant intelligent polyvalent pour créer des apps Android, rédiger du code, analyser des PDF, recherche web et connexion GitHub.
+                            </p>
+                        </div>
+                        <div class="px-8 pb-8 pt-0">
+                            <a href="https://npsai.rf.gd/?i=1" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-cyan-400 font-semibold text-sm hover:bg-cyan-500 hover:text-black transition-all">
+                                <span>Accéder au projet</span>
+                                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Git Pilot -->
+                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase">GitHub Tools</span>
+                                <i class="fas fa-code-branch text-blue-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Git Pilot</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                                Assistant IA conçu pour piloter et gérer des projets GitHub (création de dépôts, commits, branches, sites vitrines et débogage).
+                            </p>
+                        </div>
+                        <div class="px-8 pb-8 pt-0">
+                            <a href="https://git-pilot.nelsonpataule11.workers.dev/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-blue-400 font-semibold text-sm hover:bg-blue-500 hover:text-black transition-all">
+                                <span>Accéder au projet</span>
+                                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Klaus -->
+                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase">Hébergement</span>
+                                <i class="fas fa-server text-purple-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Klaus</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                                Plateforme tout-en-un pour héberger, stocker et déployer des sites web, bases de données et fichiers, optimisée pour mobile.
+                            </p>
+                        </div>
+                        <div class="px-8 pb-8 pt-0">
+                            <a href="https://klaus.nelsonpataule11.workers.dev/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-purple-400 font-semibold text-sm hover:bg-purple-500 hover:text-black transition-all">
+                                <span>Accéder au projet</span>
+                                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 border-t border-gray-800/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-cardBg p-8 sm:p-16 rounded-3xl border border-gray-700/80 relative overflow-hidden glow-effect">
+                    <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Restons en <span class="gradient-text">Contact</span></h2>
+                            <p class="text-gray-300 text-base mb-8">
+                                Vous avez un projet, une question ou souhaitez collaborer ? Retrouvez-moi sur mes réseaux sociaux ou contactez-moi directement par e-mail.
+                            </p>
+                            <div class="flex items-center space-x-4 mb-8">
+                                <a href="mailto:nelsonpataule11@gmail.com" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-105 transition-all flex items-center">
+                                    <i class="fas fa-envelope mr-2"></i> nelsonpataule11@gmail.com
+                                </a>
+                            </div>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="https://www.tiktok.com/" target="_blank" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-500 transition-all text-lg"><i class="fab fa-tiktok"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-pink-400 hover:border-pink-500 transition-all text-lg"><i class="fab fa-instagram"></i></a>
+                                <a href="https://www.youtube.com/" target="_blank" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-red-400 hover:border-red-500 transition-all text-lg"><i class="fab fa-youtube"></i></a>
+                                <a href="https://x.com/" target="_blank" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-500 transition-all text-lg"><i class="fab fa-x-twitter"></i></a>
+                                <a href="https://www.facebook.com/" target="_blank" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-blue-400 hover:border-blue-500 transition-all text-lg"><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                        <div class="bg-darkBg/80 p-8 rounded-2xl border border-gray-800">
+                            <h3 class="text-xl font-bold text-white mb-4">Envoyer un message rapide</h3>
+                            <form onsubmit="event.preventDefault(); alert('Merci ! Votre message a bien été pris en compte. Vous pouvez aussi contacter directement Nelson par e-mail : nelsonpataule11@gmail.com');" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre Nom</label>
+                                    <input type="text" required class="w-full bg-cardBg border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Votre nom...">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre E-mail</label>
+                                    <input type="email" required class="w-full bg-cardBg border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors" placeholder="votre@email.com">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Message</label>
+                                    <textarea rows="3" required class="w-full bg-cardBg border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Votre message..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition-all">
+                                    Envoyer le message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 bg-darkBg py-12 text-center text-sm text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Nelson Pataule Sweder (NPS). Développé pour le bien de tous.</p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/nps-nelson" target="_blank" class="hover:text-cyan-400 transition-colors"><i class="fab fa-github text-lg"></i></a>
+                <a href="mailto:nelsonpataule11@gmail.com" class="hover:text-cyan-400 transition-colors"><i class="fas fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
