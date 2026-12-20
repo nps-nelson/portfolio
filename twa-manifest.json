@@ -1,0 +1,20 @@
+{
+  "host": "nps-nelson.github.io",
+  "name": "NPS Portfolio",
+  "shortName": "NPS Portfolio",
+  "startUrl": "/portfolio/",
+  "display": "standalone",
+  "themeColor": "#06b6d4",
+  "backgroundColor": "#090d16",
+  "navigationColor": "#090d16",
+  "navigationColorDark": "#090d16",
+  "enableNotifications": true,
+  "packageId": "com.npsnelson.portfolio.twa",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": {
+    "path": "android.keystore",
+    "alias": "android"
+  },
+  "generatorApp": "github-actions-bubblewrap"
+}

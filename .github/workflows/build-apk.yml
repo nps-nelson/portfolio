@@ -1,0 +1,51 @@
+name: Build Android APK (TWA)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate Keystore
+        run: |
+          keytool -genkey -v -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Nelson Pataule, OU=NPS, O=NPS AI, L=Paris, S=IDF, C=FR"
+
+      - name: Install Bubblewrap CLI
+        uses: actions/setup-node@v4
+      - run: npm install -g @bubblewrap/cli
+
+      - name: Build Android App (APK)
+        run: |
+          bubblewrap build --manifest ./twa-manifest.json --skip-signing-key-validation || bubblewrap build --manifest ./twa-manifest.json
+
+      - name: Find and Organize APK
+        run: |
+          mkdir -p output
+          find . -name "*.apk" -exec cp {} output/ \;
+          ls -la output
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nps-portfolio-apk
+          path: output/*.apk
