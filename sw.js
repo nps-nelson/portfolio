@@ -1,8 +1,10 @@
-const CACHE_NAME = 'nps-portfolio-v3';
+const CACHE_NAME = 'nps-portfolio-v4';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
+  './icon-192.svg',
+  './icon-512.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap'
 ];
