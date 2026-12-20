@@ -48,17 +48,17 @@
 <body class="bg-darkBg text-gray-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/85 border-b border-gray-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 rounded-2xl gradient-border p-0.5 flex items-center justify-center shadow-lg">
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/90 border-b border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl gradient-border p-0.5 flex items-center justify-center shadow-lg flex-shrink-0">
                     <div class="w-full h-full bg-darkBg rounded-[14px] flex items-center justify-center">
-                        <span class="text-xl font-black gradient-text">NPS</span>
+                        <span class="text-base sm:text-xl font-black gradient-text">NPS</span>
                     </div>
                 </div>
-                <div>
-                    <span class="text-lg font-bold tracking-tight text-white">Nelson Pataule Sweder</span>
-                    <span class="block text-xs text-cyan-400 font-medium">Développeur Full-Stack & Expert IA</span>
+                <div class="min-w-0">
+                    <span class="text-xs sm:text-lg font-bold tracking-tight text-white truncate block">Nelson Pataule Sweder</span>
+                    <span class="block text-[10px] sm:text-xs text-cyan-400 font-medium truncate">Développeur Full-Stack & Expert IA</span>
                 </div>
             </div>
             
@@ -69,8 +69,8 @@
                 <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
             </nav>
 
-            <div>
-                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all">
+            <div class="flex-shrink-0">
+                <a href="#contact" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all whitespace-nowrap">
                     Me contacter
                 </a>
             </div>
@@ -81,7 +81,7 @@
     <main class="flex-grow">
         
         <!-- Hero Section -->
-        <section class="relative overflow-hidden pt-24 pb-36">
+        <section class="relative overflow-hidden pt-20 pb-32">
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(6,182,212,0.18),rgba(255,255,255,0))]"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="text-center max-w-4xl mx-auto">
@@ -137,7 +137,7 @@
                         <div class="absolute -inset-1 rounded-3xl gradient-border opacity-25 blur-xl"></div>
                         <div class="relative bg-cardBg p-8 sm:p-10 rounded-3xl border border-gray-700/80 glow-effect">
                             <h3 class="text-xl font-bold text-white mb-6 flex items-center">
-                                <i class="fas id-card text-cyan-400 mr-3"></i> Fiche d'Identité NPS
+                                <i class="fas fa-id-card text-cyan-400 mr-3"></i> Fiche d'Identité NPS
                             </h3>
                             <ul class="space-y-4 text-sm text-gray-300">
                                 <li class="flex items-center justify-between pb-3 border-b border-gray-800">
@@ -384,7 +384,9 @@
                                 <a href="https://www.tiktok.com/" target="_blank" title="TikTok" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-500 transition-all text-lg"><i class="fab fa-tiktok"></i></a>
                                 <a href="https://www.instagram.com/" target="_blank" title="Instagram" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-pink-400 hover:border-pink-500 transition-all text-lg"><i class="fab fa-instagram"></i></a>
                                 <a href="https://www.youtube.com/" target="_blank" title="YouTube" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-red-400 hover:border-red-500 transition-all text-lg"><i class="fab fa-youtube"></i></a>
-                                <a href="https://x.com/" target="_blank" title="X (Twitter)" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-500 transition-all text-lg"><i class="fab fa-x-twitter"></i></a>
+                                <a href="https://x.com/" target="_blank" title="X (Twitter)" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-500 transition-all text-lg" aria-label="X (Twitter)">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                </a>
                                 <a href="https://www.facebook.com/" target="_blank" title="Facebook" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-blue-400 hover:border-blue-500 transition-all text-lg"><i class="fab fa-facebook-f"></i></a>
                                 <a href="https://github.com/nps-nelson" target="_blank" title="GitHub" class="w-12 h-12 rounded-xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-300 hover:text-purple-400 hover:border-purple-500 transition-all text-lg"><i class="fab fa-github"></i></a>
                             </div>
