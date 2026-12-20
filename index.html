@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NPS — Nelson Pataule Sweder | Développeur Full-Stack & Expert IA</title>
     
+    <!-- SEO & Open Graph Meta Tags -->
+    <meta name="description" content="Portfolio officiel de Nelson Pataule Sweder (NPS) — Développeur Full-Stack & Expert en Intelligence Artificielle. Hub de projets et applications innovantes.">
+    <meta name="keywords" content="Nelson Pataule Sweder, NPS, Développeur Full-Stack, Expert IA, Portfolio, LyricAI, Gims Music, Fable Fast, Git Pilot, Klaus">
+    <meta name="author" content="Nelson Pataule Sweder (NPS)">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nps-nelson.github.io/portfolio/">
+    <meta property="og:title" content="NPS — Nelson Pataule Sweder | Développeur Full-Stack & Expert IA">
+    <meta property="og:description" content="Découvrez le hub officiel des applications et projets de Nelson Pataule Sweder (NPS).">
+    <meta property="og:image" content="https://nps-nelson.github.io/portfolio/android/app/src/main/res/mipmap-hdpi/ic_launcher.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nps-nelson.github.io/portfolio/">
+    <meta property="twitter:title" content="NPS — Nelson Pataule Sweder | Développeur Full-Stack & Expert IA">
+    <meta property="twitter:description" content="Découvrez le hub officiel des applications et projets de Nelson Pataule Sweder (NPS).">
+
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#06b6d4">
@@ -16,6 +34,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -37,6 +56,34 @@
             background-color: #090d16;
             color: #f3f4f6;
             overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Light Mode Styles */
+        body.light-mode {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        body.light-mode header {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-bottom-color: #e2e8f0;
+        }
+        body.light-mode .bg-cardBg {
+            background-color: #ffffff;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        body.light-mode .text-gray-100, body.light-mode .text-white {
+            color: #0f172a !important;
+        }
+        body.light-mode .text-gray-300, body.light-mode .text-gray-400 {
+            color: #475569 !important;
+        }
+        body.light-mode .bg-darkBg {
+            background-color: #f1f5f9 !important;
+        }
+        body.light-mode .border-gray-800, body.light-mode .border-gray-700 {
+            border-color: #cbd5e1 !important;
         }
 
         /* Animations & Keyframes */
@@ -48,11 +95,6 @@
         @keyframes pulseGlow {
             0%, 100% { opacity: 0.2; transform: scale(1); }
             50% { opacity: 0.45; transform: scale(1.08); }
-        }
-
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
         }
 
         .animate-float {
@@ -124,7 +166,6 @@
             background: linear-gradient(135deg, #06b6d4, #8b5cf6);
         }
 
-        /* Interactive smooth button effects */
         .btn-glow {
             position: relative;
             overflow: hidden;
@@ -161,21 +202,31 @@
                 </div>
                 <div class="min-w-0">
                     <span class="text-xs sm:text-lg font-bold tracking-tight text-white truncate block group-hover:text-cyan-400 transition-colors">Nelson Pataule Sweder</span>
-                    <span class="block text-[10px] sm:text-xs text-cyan-400 font-medium truncate">Développeur Full-Stack & Expert IA</span>
+                    <span class="block text-[10px] sm:text-xs text-cyan-400 font-medium truncate" data-i18n="nav-subtitle">Développeur Full-Stack & Expert IA</span>
                 </div>
             </div>
             
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
-                <a href="#about" class="hover:text-cyan-400 transition-colors duration-200">À propos</a>
-                <a href="#skills" class="hover:text-cyan-400 transition-colors duration-200">Compétences</a>
-                <a href="#projects" class="hover:text-cyan-400 transition-colors duration-200">Projets</a>
-                <a href="#contact" class="hover:text-cyan-400 transition-colors duration-200">Contact</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors duration-200" data-i18n="nav-about">À propos</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors duration-200" data-i18n="nav-skills">Compétences</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors duration-200" data-i18n="nav-projects">Projets</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors duration-200" data-i18n="nav-contact">Contact</a>
             </nav>
 
-            <div class="flex-shrink-0">
-                <a href="#contact" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all btn-glow">
-                    Me contacter
-                </a>
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" class="w-10 h-10 rounded-xl bg-cardBg border border-gray-700 flex items-center justify-center text-cyan-400 hover:scale-105 transition-all shadow" title="Basculer Mode Clair / Sombre">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <!-- Language Selector -->
+                <button id="langToggle" class="px-3 py-2 rounded-xl bg-cardBg border border-gray-700 text-xs font-bold text-cyan-400 hover:scale-105 transition-all shadow">
+                    FR / EN
+                </button>
+                <div class="hidden sm:block">
+                    <a href="#contact" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all btn-glow" data-i18n="nav-cta">
+                        Me contacter
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -192,19 +243,19 @@
                 <div class="text-center max-w-4xl mx-auto reveal active">
                     <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6 animate-float">
                         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span>Portfolio Officiel & Hub Central — NPS</span>
+                        <span data-i18n="hero-badge">Portfolio Officiel & Hub Central — NPS</span>
                     </div>
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight" data-i18n="hero-title">
                         Innover avec passion, <br><span class="gradient-text">développer pour le bien de tous</span>
                     </h1>
-                    <p class="text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed font-light max-w-3xl mx-auto">
+                    <p class="text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed font-light max-w-3xl mx-auto" data-i18n="hero-desc">
                         Je suis <strong class="text-white font-semibold">Nelson Pataule Sweder (NPS)</strong>, développeur Full-Stack propulsé par l'Intelligence Artificielle. Mon objectif n'est pas de complexifier le quotidien avec des logiques publicitaires superflues, mais de concevoir des solutions technologiques utiles, accessibles et performantes.
                     </p>
                     <div class="flex flex-wrap justify-center gap-4">
                         <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-bold text-base shadow-xl shadow-cyan-500/25 hover:scale-105 transition-all btn-glow">
-                            Découvrir mes projets <i class="fas fa-arrow-down ml-2 animate-bounce"></i>
+                            <span data-i18n="hero-btn1">Découvrir mes projets</span> <i class="fas fa-arrow-down ml-2 animate-bounce"></i>
                         </a>
-                        <a href="#about" class="px-8 py-4 rounded-2xl bg-cardBg border border-gray-700/85 hover:border-cyan-500/50 text-white font-bold text-base transition-all hover:scale-105">
+                        <a href="#about" class="px-8 py-4 rounded-2xl bg-cardBg border border-gray-700/85 hover:border-cyan-500/50 text-white font-bold text-base transition-all hover:scale-105" data-i18n="hero-btn2">
                             Ma vision & Bio
                         </a>
                     </div>
@@ -217,24 +268,24 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div class="reveal-left">
-                        <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Profil Professionnel</span>
+                        <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2" data-i18n="about-tag">Profil Professionnel</span>
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">
-                            Qui suis-je ? <span class="gradient-text">Vision & Philosophie</span>
+                            <span data-i18n="about-title">Qui suis-je ?</span> <span class="gradient-text" data-i18n="about-title-highlight">Vision & Philosophie</span>
                         </h2>
-                        <p class="text-gray-300 text-base leading-relaxed mb-6">
+                        <p class="text-gray-300 text-base leading-relaxed mb-6" data-i18n="about-p1">
                             Développeur Full-Stack passionné, j'exerce sous le pseudonyme de <strong class="text-cyan-400">NPS</strong> (Nelson Pataule Sweder). Face aux complexités actuelles du web commercial, ma philosophie repose sur une éthique claire : <strong class="text-white">la technologie doit servir l'intérêt général et simplifier la vie de ses utilisateurs</strong>.
                         </p>
-                        <p class="text-gray-300 text-base leading-relaxed mb-6">
+                        <p class="text-gray-300 text-base leading-relaxed mb-6" data-i18n="about-p2">
                             Grâce à une maîtrise approfondie des fondements du développement et une synergie totale avec l'Intelligence Artificielle, je navigue à travers tous les langages et écosystèmes technologiques pour donner vie rapidement à des applications web, des assistants intelligents et des plateformes créatives robustes.
                         </p>
                         <div class="grid grid-cols-2 gap-6 pt-4 border-t border-gray-800">
                             <div class="transform hover:scale-105 transition-transform">
                                 <span class="block text-3xl font-black gradient-text">6+</span>
-                                <span class="text-sm text-gray-400 font-medium">Projets Majeurs Déployés</span>
+                                <span class="text-sm text-gray-400 font-medium" data-i18n="about-stat1">Projets Majeurs Déployés</span>
                             </div>
                             <div class="transform hover:scale-105 transition-transform">
                                 <span class="block text-3xl font-black gradient-text">100%</span>
-                                <span class="text-sm text-gray-400 font-medium">Engagement & Utilité</span>
+                                <span class="text-sm text-gray-400 font-medium" data-i18n="about-stat2">Engagement & Utilité</span>
                             </div>
                         </div>
                     </div>
@@ -242,27 +293,27 @@
                         <div class="absolute -inset-1 rounded-3xl gradient-border opacity-30 blur-xl animate-pulse-glow"></div>
                         <div class="relative bg-cardBg p-8 sm:p-10 rounded-3xl border border-gray-700/80 glow-effect">
                             <h3 class="text-xl font-bold text-white mb-6 flex items-center">
-                                <i class="fas fa-id-card text-cyan-400 mr-3 animate-pulse"></i> Fiche d'Identité NPS
+                                <i class="fas fa-id-card text-cyan-400 mr-3 animate-pulse"></i> <span data-i18n="identity-title">Fiche d'Identité NPS</span>
                             </h3>
                             <ul class="space-y-4 text-sm text-gray-300">
                                 <li class="flex items-center justify-between pb-3 border-b border-gray-800 hover:text-cyan-300 transition-colors">
-                                    <span class="text-gray-400">Nom & Postnom :</span>
+                                    <span class="text-gray-400" data-i18n="identity-name">Nom & Postnom :</span>
                                     <span class="font-semibold text-white">Nelson Pataule</span>
                                 </li>
                                 <li class="flex items-center justify-between pb-3 border-b border-gray-800 hover:text-cyan-300 transition-colors">
-                                    <span class="text-gray-400">Prénom :</span>
+                                    <span class="text-gray-400" data-i18n="identity-firstname">Prénom :</span>
                                     <span class="font-semibold text-white">Sweder</span>
                                 </li>
                                 <li class="flex items-center justify-between pb-3 border-b border-gray-800 hover:text-cyan-300 transition-colors">
-                                    <span class="text-gray-400">Pseudonyme :</span>
+                                    <span class="text-gray-400" data-i18n="identity-pseudo">Pseudonyme :</span>
                                     <span class="font-semibold text-cyan-400">NPS</span>
                                 </li>
                                 <li class="flex items-center justify-between pb-3 border-b border-gray-800 hover:text-cyan-300 transition-colors">
-                                    <span class="text-gray-400">Domaine principal :</span>
-                                    <span class="font-semibold text-white">Développeur Full-Stack & IA</span>
+                                    <span class="text-gray-400" data-i18n="identity-domain">Domaine principal :</span>
+                                    <span class="font-semibold text-white" data-i18n="identity-domain-val">Développeur Full-Stack & IA</span>
                                 </li>
                                 <li class="flex items-center justify-between hover:text-cyan-300 transition-colors">
-                                    <span class="text-gray-400">Contact direct :</span>
+                                    <span class="text-gray-400" data-i18n="identity-contact">Contact direct :</span>
                                     <a href="mailto:nelsonpataule11@gmail.com" class="font-semibold text-cyan-400 hover:underline">nelsonpataule11@gmail.com</a>
                                 </li>
                             </ul>
@@ -276,9 +327,9 @@
         <section id="skills" class="py-24 border-t border-gray-800/60 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Expertise & Savoir-faire</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Compétences & <span class="gradient-text">Maîtrise IA</span></h2>
-                    <p class="text-gray-400 text-base">Une alliance parfaite entre la rigueur des langages de programmation et la puissance infinie de l'Intelligence Artificielle.</p>
+                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2" data-i18n="skills-tag">Expertise & Savoir-faire</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4"><span data-i18n="skills-title">Compétences &</span> <span class="gradient-text" data-i18n="skills-title-highlight">Maîtrise IA</span></h2>
+                    <p class="text-gray-400 text-base" data-i18n="skills-desc">Une alliance parfaite entre la rigueur des langages de programmation et la puissance infinie de l'Intelligence Artificielle.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -287,14 +338,14 @@
                         <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
                             <i class="fas fa-code"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Développement Full-Stack</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        <h3 class="text-xl font-bold text-white mb-3" data-i18n="skill1-title">Développement Full-Stack</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="skill1-desc">
                             Maîtrise complète des langages fondamentaux et frameworks modernes pour bâtir des architectures web et applications ergonomiques.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800 hover:border-cyan-500 transition-colors">JavaScript</span>
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800 hover:border-cyan-500 transition-colors">Python</span>
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800 hover:border-cyan-500 transition-colors">HTML5 / CSS3</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800">JavaScript</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800">Python</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-cyan-400 border border-gray-800">HTML5 / CSS3</span>
                         </div>
                     </div>
 
@@ -303,14 +354,14 @@
                         <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-2xl mb-6">
                             <i class="fas fa-brain animate-pulse"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Synergie & Expertise IA</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        <h3 class="text-xl font-bold text-white mb-3" data-i18n="skill2-title">Synergie & Expertise IA</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="skill2-desc">
                             Capacité à exploiter tout ce que l'IA connaît : prompt engineering avancé, intégration de modèles de pointe (Gemini) et automatisation intelligente.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800 hover:border-purple-500 transition-colors">Gemini API</span>
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800 hover:border-purple-500 transition-colors">Prompt Engineering</span>
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800 hover:border-purple-500 transition-colors">Agents IA</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800">Gemini API</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800">Prompt Engineering</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-purple-400 border border-gray-800">Agents IA</span>
                         </div>
                     </div>
 
@@ -319,14 +370,14 @@
                         <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-2xl mb-6">
                             <i class="fas fa-cloud-arrow-up"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Déploiement & Outils</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        <h3 class="text-xl font-bold text-white mb-3" data-i18n="skill3-title">Déploiement & Outils</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="skill3-desc">
                             Gestion rigoureuse des versions avec Git, déploiement sur GitHub Pages, Cloudflare Workers et mise en ligne de services performants.
                         </p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800 hover:border-blue-500 transition-colors">GitHub Pages</span>
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800 hover:border-blue-500 transition-colors">Git CLI</span>
-                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800 hover:border-blue-500 transition-colors">Cloudflare</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800">GitHub Pages</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800">Git CLI</span>
+                            <span class="px-3 py-1 bg-darkBg rounded-lg text-xs text-blue-400 border border-gray-800">Cloudflare</span>
                         </div>
                     </div>
                 </div>
@@ -336,129 +387,137 @@
         <!-- Projects Section -->
         <section id="projects" class="py-24 border-t border-gray-800/60 bg-darkBg/60 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Réalisations Officielles</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Hub de <span class="gradient-text">Projets</span></h2>
-                    <p class="text-gray-400 text-base">Retrouvez l'ensemble de mes applications, studios créatifs et assistants hébergés en ligne.</p>
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2" data-i18n="projects-tag">Réalisations Officielles</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4"><span data-i18n="projects-title">Hub de</span> <span class="gradient-text" data-i18n="projects-title-highlight">Projets</span></h2>
+                    <p class="text-gray-400 text-base" data-i18n="projects-desc">Retrouvez l'ensemble de mes applications, studios créatifs et assistants hébergés en ligne.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Interactive Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                    <button class="project-filter px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-xs shadow-md transition-all" data-filter="all" data-i18n="filter-all">Tous</button>
+                    <button class="project-filter px-5 py-2.5 rounded-xl bg-cardBg border border-gray-700 text-gray-300 hover:text-cyan-400 font-semibold text-xs transition-all" data-filter="ai" data-i18n="filter-ai">IA & Musique</button>
+                    <button class="project-filter px-5 py-2.5 rounded-xl bg-cardBg border border-gray-700 text-gray-300 hover:text-cyan-400 font-semibold text-xs transition-all" data-filter="music" data-i18n="filter-music">App Musicale</button>
+                    <button class="project-filter px-5 py-2.5 rounded-xl bg-cardBg border border-gray-700 text-gray-300 hover:text-cyan-400 font-semibold text-xs transition-all" data-filter="tools" data-i18n="filter-tools">Outils & Cloud</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
                     
                     <!-- Project 1 -->
-                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+                    <div class="project-card bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" data-category="ai" style="transition-delay: 100ms;">
                         <div class="p-8">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase">IA & Musique</span>
                                 <i class="fas fa-music text-cyan-400 text-lg"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">LyricAI Studio</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="p1-desc">
                                 Studio créatif propulsé par l'IA pour concevoir des chansons professionnelles (pipeline en 3 étapes, critique de hooks, rimes et formatage Suno/Udio via Google Gemini).
                             </p>
                         </div>
                         <div class="px-8 pb-8 pt-0">
                             <a href="https://nps-nelson.github.io/Volk/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-cyan-400 font-semibold text-sm hover:bg-cyan-500 hover:text-black transition-all btn-glow">
-                                <span>Accéder au projet</span>
+                                <span data-i18n="project-btn">Accéder au projet</span>
                                 <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+                    <div class="project-card bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" data-category="music" style="transition-delay: 200ms;">
                         <div class="p-8">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase">Application Musicale</span>
                                 <i class="fas fa-headphones text-blue-400 text-lg"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">Gims Music</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="p2-desc">
                                 Application musicale immersive dédiée aux chansons de Maître Gims. Playlist de plus de 99 titres, écoute en streaming, paroles, favoris et téléchargement hors connexion.
                             </p>
                         </div>
                         <div class="px-8 pb-8 pt-0">
                             <a href="https://nps-nelson.github.io/gims/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-blue-400 font-semibold text-sm hover:bg-blue-500 hover:text-black transition-all btn-glow">
-                                <span>Accéder au projet</span>
+                                <span data-i18n="project-btn">Accéder au projet</span>
                                 <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 3 -->
-                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" style="transition-delay: 300ms;">
+                    <div class="project-card bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" data-category="tools" style="transition-delay: 300ms;">
                         <div class="p-8">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase">Créateurs & Social</span>
                                 <i class="fas fa-video text-purple-400 text-lg"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">Fable Fast</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="p3-desc">
                                 Plateforme d'outils pour créateurs : téléchargement de vidéos (TikTok, Instagram, YouTube, X), analyse de profils, génération de prompts par scène, hashtags et calendriers.
                             </p>
                         </div>
                         <div class="px-8 pb-8 pt-0">
                             <a href="https://fablefast.rf.gd/?i=1" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-purple-400 font-semibold text-sm hover:bg-purple-500 hover:text-black transition-all btn-glow">
-                                <span>Accéder au projet</span>
+                                <span data-i18n="project-btn">Accéder au projet</span>
                                 <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 4 -->
-                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" style="transition-delay: 400ms;">
+                    <div class="project-card bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" data-category="ai" style="transition-delay: 400ms;">
                         <div class="p-8">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase">Assistant Intelligent</span>
                                 <i class="fas fa-robot text-cyan-400 text-lg"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">NPS AI</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="p4-desc">
                                 Assistant polyvalent capable d'aider à créer des apps Android, rédiger du code Python/Java, analyser des PDF, recherche web, mémoire personnalisée et connexion GitHub.
                             </p>
                         </div>
                         <div class="px-8 pb-8 pt-0">
                             <a href="https://npsai.rf.gd/?i=1" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-cyan-400 font-semibold text-sm hover:bg-cyan-500 hover:text-black transition-all btn-glow">
-                                <span>Accéder au projet</span>
+                                <span data-i18n="project-btn">Accéder au projet</span>
                                 <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 5 -->
-                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" style="transition-delay: 500ms;">
+                    <div class="project-card bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" data-category="tools" style="transition-delay: 500ms;">
                         <div class="p-8">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase">GitHub Pilot</span>
                                 <i class="fas fa-code-branch text-blue-400 text-lg"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">Git Pilot</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="p5-desc">
                                 Assistant IA conçu pour piloter et gérer des projets GitHub : création de dépôts, commits, branches, sites vitrines, Pull Requests et débogage de code.
                             </p>
                         </div>
                         <div class="px-8 pb-8 pt-0">
                             <a href="https://git-pilot.nelsonpataule11.workers.dev/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-blue-400 font-semibold text-sm hover:bg-blue-500 hover:text-black transition-all btn-glow">
-                                <span>Accéder au projet</span>
+                                <span data-i18n="project-btn">Accéder au projet</span>
                                 <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Project 6 -->
-                    <div class="bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" style="transition-delay: 600ms;">
+                    <div class="project-card bg-cardBg rounded-3xl border border-gray-700/80 overflow-hidden glow-card flex flex-col justify-between reveal" data-category="tools" style="transition-delay: 600ms;">
                         <div class="p-8">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase">Hébergement & Cloud</span>
                                 <i class="fas fa-server text-purple-400 text-lg"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">Klaus</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="p6-desc">
                                 Plateforme tout-en-un pour héberger, stocker et déployer des sites web, bases de données et fichiers. Interface optimisée pour une utilisation rapide depuis mobile.
                             </p>
                         </div>
                         <div class="px-8 pb-8 pt-0">
                             <a href="https://klaus.nelsonpataule11.workers.dev/" target="_blank" class="flex items-center justify-center w-full py-3 rounded-xl bg-darkBg border border-gray-700 text-purple-400 font-semibold text-sm hover:bg-purple-500 hover:text-black transition-all btn-glow">
-                                <span>Accéder au projet</span>
+                                <span data-i18n="project-btn">Accéder au projet</span>
                                 <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
@@ -475,9 +534,9 @@
                     <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
                     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                         <div>
-                            <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2">Restons en contact</span>
-                            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Collaborons sur de <span class="gradient-text">Nouveaux Projets</span></h2>
-                            <p class="text-gray-300 text-base mb-8 leading-relaxed">
+                            <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest block mb-2" data-i18n="contact-tag">Restons en contact</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4"><span data-i18n="contact-title">Collaborons sur de</span> <span class="gradient-text" data-i18n="contact-title-highlight">Nouveaux Projets</span></h2>
+                            <p class="text-gray-300 text-base mb-8 leading-relaxed" data-i18n="contact-desc">
                                 Vous souhaitez en savoir plus sur mes réalisations, proposer une collaboration ou discuter d'un projet technologique ? Retrouvez-moi sur mes réseaux sociaux officiels ou écrivez-moi directement par e-mail.
                             </p>
                             <div class="flex items-center space-x-4 mb-8">
@@ -497,21 +556,21 @@
                             </div>
                         </div>
                         <div class="bg-darkBg/90 p-8 rounded-2xl border border-gray-800">
-                            <h3 class="text-xl font-bold text-white mb-4">Envoyer un message rapide</h3>
-                            <form onsubmit="event.preventDefault(); alert('Merci pour votre message ! Nelson (NPS) le consultera prochainement. Vous pouvez aussi le joindre par e-mail : nelsonpataule11@gmail.com');" class="space-y-4">
+                            <h3 class="text-xl font-bold text-white mb-4" data-i18n="form-title">Envoyer un message rapide</h3>
+                            <form onsubmit="event.preventDefault(); alert('Message envoyé avec succès !');" class="space-y-4">
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre Nom</label>
+                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2" data-i18n="form-name">Votre Nom</label>
                                     <input type="text" required class="w-full bg-cardBg border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Votre nom...">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre E-mail</label>
+                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2" data-i18n="form-email">Votre E-mail</label>
                                     <input type="email" required class="w-full bg-cardBg border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors" placeholder="votre@email.com">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Message</label>
+                                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-2" data-i18n="form-msg">Message</label>
                                     <textarea rows="3" required class="w-full bg-cardBg border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Votre message..."></textarea>
                                 </div>
-                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition-all btn-glow">
+                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition-all btn-glow" data-i18n="form-submit">
                                     Envoyer le message
                                 </button>
                             </form>
@@ -526,7 +585,7 @@
     <!-- Footer -->
     <footer class="border-t border-gray-800 bg-darkBg py-12 text-center text-sm text-gray-400">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 Nelson Pataule Sweder (NPS). Développé pour le bien de tous.</p>
+            <p data-i18n="footer-text">&copy; 2026 Nelson Pataule Sweder (NPS). Développé pour le bien de tous.</p>
             <div class="flex space-x-6">
                 <a href="https://github.com/nps-nelson" target="_blank" class="hover:text-cyan-400 transition-colors transform hover:scale-110"><i class="fab fa-github text-lg"></i></a>
                 <a href="mailto:nelsonpataule11@gmail.com" class="hover:text-cyan-400 transition-colors transform hover:scale-110"><i class="fas fa-envelope text-lg"></i></a>
@@ -534,9 +593,211 @@
         </div>
     </footer>
 
-    <!-- Scroll Reveal JavaScript Engine -->
+    <!-- JavaScript & Translation / Filter Engine -->
     <script>
+        // Translations Dictionary
+        const translations = {
+            fr: {
+                "nav-subtitle": "Développeur Full-Stack & Expert IA",
+                "nav-about": "À propos",
+                "nav-skills": "Compétences",
+                "nav-projects": "Projets",
+                "nav-contact": "Contact",
+                "nav-cta": "Me contacter",
+                "hero-badge": "Portfolio Officiel & Hub Central — NPS",
+                "hero-title": "Innover avec passion,<br><span class=\"gradient-text\">développer pour le bien de tous</span>",
+                "hero-desc": "Je suis <strong class=\"text-white font-semibold\">Nelson Pataule Sweder (NPS)</strong>, développeur Full-Stack propulsé par l'Intelligence Artificielle. Mon objectif n'est pas de complexifier le quotidien avec des logiques publicitaires superflues, mais de concevoir des solutions technologiques utiles, accessibles et performantes.",
+                "hero-btn1": "Découvrir mes projets",
+                "hero-btn2": "Ma vision & Bio",
+                "about-tag": "Profil Professionnel",
+                "about-title": "Qui suis-je ?",
+                "about-title-highlight": "Vision & Philosophie",
+                "about-p1": "Développeur Full-Stack passionné, j'exerce sous le pseudonyme de <strong class=\"text-cyan-400\">NPS</strong> (Nelson Pataule Sweder). Face aux complexités actuelles du web commercial, ma philosophie repose sur une éthique claire : <strong class=\"text-white\">la technologie doit servir l'intérêt général et simplifier la vie de ses utilisateurs</strong>.",
+                "about-p2": "Grâce à une maîtrise approfondie des fondements du développement et une synergie totale avec l'Intelligence Artificielle, je navigue à travers tous les langages et écosystèmes technologiques pour donner vie rapidement à des applications web, des assistants intelligents et des plateformes créatives robustes.",
+                "about-stat1": "Projets Majeurs Déployés",
+                "about-stat2": "Engagement & Utilité",
+                "identity-title": "Fiche d'Identité NPS",
+                "identity-name": "Nom & Postnom :",
+                "identity-firstname": "Prénom :",
+                "identity-pseudo": "Pseudonyme :",
+                "identity-domain": "Domaine principal :",
+                "identity-domain-val": "Développeur Full-Stack & IA",
+                "identity-contact": "Contact direct :",
+                "skills-tag": "Expertise & Savoir-faire",
+                "skills-title": "Compétences &",
+                "skills-title-highlight": "Maîtrise IA",
+                "skills-desc": "Une alliance parfaite entre la rigueur des langages de programmation et la puissance infinie de l'Intelligence Artificielle.",
+                "skill1-title": "Développement Full-Stack",
+                "skill1-desc": "Maîtrise complète des langages fondamentaux et frameworks modernes pour bâtir des architectures web et applications ergonomiques.",
+                "skill2-title": "Synergie & Expertise IA",
+                "skill2-desc": "Capacité à exploiter tout ce que l'IA connaît : prompt engineering avancé, intégration de modèles de pointe (Gemini) et automatisation intelligente.",
+                "skill3-title": "Déploiement & Outils",
+                "skill3-desc": "Gestion rigoureuse des versions avec Git, déploiement sur GitHub Pages, Cloudflare Workers et mise en ligne de services performants.",
+                "projects-tag": "Réalisations Officielles",
+                "projects-title": "Hub de",
+                "projects-title-highlight": "Projets",
+                "projects-desc": "Retrouvez l'ensemble de mes applications, studios créatifs et assistants hébergés en ligne.",
+                "filter-all": "Tous",
+                "filter-ai": "IA & Musique",
+                "filter-music": "App Musicale",
+                "filter-tools": "Outils & Cloud",
+                "p1-desc": "Studio créatif propulsé par l'IA pour concevoir des chansons professionnelles (pipeline en 3 étapes, critique de hooks, rimes et formatage Suno/Udio via Google Gemini).",
+                "p2-desc": "Application musicale immersive dédiée aux chansons de Maître Gims. Playlist de plus de 99 titres, écoute en streaming, paroles, favoris et téléchargement hors connexion.",
+                "p3-desc": "Plateforme d'outils pour créateurs : téléchargement de vidéos (TikTok, Instagram, YouTube, X), analyse de profils, génération de prompts par scène, hashtags et calendriers.",
+                "p4-desc": "Assistant polyvalent capable d'aider à créer des apps Android, rédiger du code Python/Java, analyser des PDF, recherche web, mémoire personnalisée et connexion GitHub.",
+                "p5-desc": "Assistant IA conçu pour piloter et gérer des projets GitHub : création de dépôts, commits, branches, sites vitrines, Pull Requests et débogage de code.",
+                "p6-desc": "Plateforme tout-en-un pour héberger, stocker et déployer des sites web, bases de données et fichiers. Interface optimisée pour une utilisation rapide depuis mobile.",
+                "project-btn": "Accéder au projet",
+                "contact-tag": "Restons en contact",
+                "contact-title": "Collaborons sur de",
+                "contact-title-highlight": "Nouveaux Projets",
+                "contact-desc": "Vous souhaitez en savoir plus sur mes réalisations, proposer une collaboration ou discuter d'un projet technologique ? Retrouvez-moi sur mes réseaux sociaux officiels ou écrivez-moi directement par e-mail.",
+                "form-title": "Envoyer un message rapide",
+                "form-name": "Votre Nom",
+                "form-email": "Votre E-mail",
+                "form-msg": "Message",
+                "form-submit": "Envoyer le message",
+                "footer-text": "&copy; 2026 Nelson Pataule Sweder (NPS). Développé pour le bien de tous."
+            },
+            en: {
+                "nav-subtitle": "Full-Stack Developer & AI Expert",
+                "nav-about": "About",
+                "nav-skills": "Skills",
+                "nav-projects": "Projects",
+                "nav-contact": "Contact",
+                "nav-cta": "Contact me",
+                "hero-badge": "Official Portfolio & Central Hub — NPS",
+                "hero-title": "Innovate with passion,<br><span class=\"gradient-text\">develop for the greater good</span>",
+                "hero-desc": "I am <strong class=\"text-white font-semibold\">Nelson Pataule Sweder (NPS)</strong>, a Full-Stack developer powered by Artificial Intelligence. My goal is not to complicate daily life with superfluous advertising logic, but to build useful, accessible, and high-performance technological solutions.",
+                "hero-btn1": "Discover my projects",
+                "hero-btn2": "My Vision & Bio",
+                "about-tag": "Professional Profile",
+                "about-title": "Who am I?",
+                "about-title-highlight": "Vision & Philosophy",
+                "about-p1": "Passionate Full-Stack developer, I work under the pseudonym <strong class=\"text-cyan-400\">NPS</strong> (Nelson Pataule Sweder). Facing current commercial web complexities, my philosophy is built on clear ethics: <strong class=\"text-white\">technology must serve the general interest and simplify users' lives</strong>.",
+                "about-p2": "Thanks to a deep mastery of development fundamentals and total synergy with Artificial Intelligence, I navigate across all languages and tech ecosystems to rapidly bring web applications, smart assistants, and robust creative platforms to life.",
+                "about-stat1": "Major Projects Deployed",
+                "about-stat2": "Commitment & Utility",
+                "identity-title": "NPS Identity Card",
+                "identity-name": "Last Name & Postname:",
+                "identity-firstname": "First Name:",
+                "identity-pseudo": "Pseudonym:",
+                "identity-domain": "Main Domain:",
+                "identity-domain-val": "Full-Stack Developer & AI",
+                "identity-contact": "Direct Contact:",
+                "skills-tag": "Expertise & Know-how",
+                "skills-title": "Skills &",
+                "skills-title-highlight": "AI Mastery",
+                "skills-desc": "A perfect alliance between programming language rigor and the infinite power of Artificial Intelligence.",
+                "skill1-title": "Full-Stack Development",
+                "skill1-desc": "Complete mastery of fundamental languages and modern frameworks to build ergonomic web architectures and apps.",
+                "skill2-title": "Synergy & AI Expertise",
+                "skill2-desc": "Ability to leverage AI capabilities: advanced prompt engineering, state-of-the-art model integration (Gemini), and smart automation.",
+                "skill3-title": "Deployment & Tools",
+                "skill3-desc": "Rigorous version control with Git, deployment on GitHub Pages, Cloudflare Workers, and high-performance services.",
+                "projects-tag": "Official Achievements",
+                "projects-title": "Projects",
+                "projects-title-highlight": "Hub",
+                "projects-desc": "Discover all my hosted applications, creative studios, and online assistants.",
+                "filter-all": "All",
+                "filter-ai": "AI & Music",
+                "filter-music": "Music App",
+                "filter-tools": "Tools & Cloud",
+                "p1-desc": "AI-powered creative studio to design professional songs (3-step pipeline, hook critique, rhyming, and Suno/Udio formatting via Google Gemini).",
+                "p2-desc": "Immersive music app dedicated to Maître Gims songs. Playlist of 99+ tracks, streaming, lyrics, favorites, and offline download.",
+                "p3-desc": "Creator toolkit platform: video downloader (TikTok, Instagram, YouTube, X), profile analyzer, scene prompt generator, hashtags, and calendars.",
+                "p4-desc": "Versatile assistant capable of helping build Android apps, writing Python/Java code, analyzing PDFs, web search, custom memory, and GitHub connection.",
+                "p5-desc": "AI assistant designed to pilot and manage GitHub projects: repository creation, commits, branches, landing pages, Pull Requests, and code debugging.",
+                "p6-desc": "All-in-one platform to host, store, and deploy websites, databases, and files. Optimized interface for fast mobile usage.",
+                "project-btn": "Access Project",
+                "contact-tag": "Get in Touch",
+                "contact-title": "Let's Collaborate on",
+                "contact-title-highlight": "New Projects",
+                "contact-desc": "Want to know more about my work, propose a collaboration, or discuss a tech project? Find me on my official social networks or write to me directly by email.",
+                "form-title": "Send a Quick Message",
+                "form-name": "Your Name",
+                "form-email": "Your Email",
+                "form-msg": "Message",
+                "form-submit": "Send Message",
+                "footer-text": "&copy; 2026 Nelson Pataule Sweder (NPS). Developed for the greater good."
+            }
+        };
+
+        let currentLang = localStorage.getItem('nps_lang') || 'fr';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('nps_lang', lang);
+            document.documentElement.lang = lang;
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
         document.addEventListener("DOMContentLoaded", function() {
+            // Initialize Language
+            setLanguage(currentLang);
+
+            // Language Toggle
+            const langToggleBtn = document.getElementById('langToggle');
+            if (langToggleBtn) {
+                langToggleBtn.addEventListener('click', () => {
+                    setLanguage(currentLang === 'fr' ? 'en' : 'fr');
+                    langToggleBtn.textContent = currentLang.toUpperCase() + ' / ' + (currentLang === 'fr' ? 'EN' : 'FR');
+                });
+                langToggleBtn.textContent = currentLang.toUpperCase() + ' / ' + (currentLang === 'fr' ? 'EN' : 'FR');
+            }
+
+            // Theme Toggle
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const savedTheme = localStorage.getItem('nps_theme') || 'dark';
+
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                if (themeIcon) themeIcon.className = 'fas fa-sun';
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('light-mode');
+                    const isLight = document.body.classList.contains('light-mode');
+                    localStorage.setItem('nps_theme', isLight ? 'light' : 'dark');
+                    if (themeIcon) {
+                        themeIcon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+                    }
+                });
+            }
+
+            // Project Filters
+            const filterButtons = document.querySelectorAll('.project-filter');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'font-bold');
+                        b.classList.add('bg-cardBg', 'border', 'border-gray-700', 'text-gray-300', 'font-semibold');
+                    });
+                    btn.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'font-bold');
+                    btn.classList.remove('bg-cardBg', 'border', 'border-gray-700', 'text-gray-300', 'font-semibold');
+
+                    const filter = btn.getAttribute('data-filter');
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Scroll Reveal
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
